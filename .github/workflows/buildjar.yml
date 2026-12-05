@@ -16,3 +16,6 @@ jobs:
           cd AI-Player-26.3
           chmod +x gradlew.bat
           ./gradlew build
+        with:
+          tag_name: latest
+          files: build/libs/AI-Player-26.3-rebuilt.jar
