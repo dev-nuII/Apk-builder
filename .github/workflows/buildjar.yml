@@ -1,0 +1,18 @@
+name: Build JAR
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q AI-Player-26.3-rebuilt.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: |
+          cd AI-Player-26.3
+          chmod +x gradlew.bat
+          ./gradlew build
