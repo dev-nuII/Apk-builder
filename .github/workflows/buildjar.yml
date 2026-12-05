@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q AI-Player-26.3-patched.zip
+      - run: unzip -q AI-Player-26_3-patched.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
