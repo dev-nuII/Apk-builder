@@ -13,7 +13,7 @@ jobs:
           distribution: temurin
           java-version: 25
       - run: |
-          cd AI-Player-26.3
+          cd AI-Player-1.21.1-neoforge
           chmod +x gradlew
           ./gradlew build
       - uses: softprops/action-gh-release@v2
