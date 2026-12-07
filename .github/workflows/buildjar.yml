@@ -16,9 +16,12 @@ jobs:
           cd AI-Player-1.21.1-neoforge
           chmod +x gradlew
           ./gradlew build
+      - name: Keep only the shaded mod jar
+        run: |
+          cd AI-Player-1.21.1-neoforge/build/libs
+          rm -f *-sources.jar *-thin.jar
+          ls -la
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          files: |
-            AI-Player-26.3/build/libs/ai-player-*.jar
-            !AI-Player-26.3/build/libs/*-sources.jar
+          files: AI-Player-1.21.1-neoforge/build/libs/ai-player-*.jar
